@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<!-- ... existing code ... -->
+  <!-- Ambient Glowing Background Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-36 left-[18%] w-[540px] h-[540px] rounded-full bg-amber-500/[0.07] blur-[150px] animate-ambient-pulse"></div>
+    <div class="absolute top-[36%] -right-28 w-[500px] h-[500px] rounded-full bg-sky-400/[0.065] blur-[150px] animate-float-bob"></div>
+    <div class="absolute bottom-[-8%] left-[8%] w-[580px] h-[440px] rounded-full bg-indigo-500/[0.06] blur-[160px] animate-float-bob-delay"></div>
+  </div>
+
+  <!-- =========================================================
+       1. TOP FLOATING GLASS NAVBAR
+  ========================================================== -->
+<!-- ... existing code ... -->
+      <!-- Right Drive Archive Pill + Book Shoot CTA -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <a
+          href="https://drive.google.com/drive/folders/1MDcenTJW-A_O5lLtuX8b46oCfEKy2Rvw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-pill hover:bg-amber-400/15 border-amber-400/35 text-amber-200 hover:text-white px-3 sm:px-4 py-2 rounded-full text-xs font-mono flex items-center gap-2 transition-all shadow-[0_0_22px_rgba(245,158,11,0.18)]"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="hidden sm:inline">Drive Archive &nearr;</span>
+          <span class="sm:hidden">Drive &nearr;</span>
+        </a>
+
+        <a
+          href="#contact"
+          class="bg-white text-black hover:bg-zinc-200 font-semibold text-xs px-4 py-2 rounded-full transition-all shadow-[0_0_24px_rgba(255,255,255,0.22)]"
+        >
+          Book Shoot
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="relative z-10 pt-24 sm:pt-32">
+    <!-- =========================================================
+         2. SPLIT-SCREEN HERO — NIKHIL SIDE INFO + INTERACTIVE VECTOR CHARACTER
+    ========================================================== -->
+<!-- ... existing code ... -->
+          <!-- Magnetic CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 mt-5">
+            <a href="#work" class="magnetic-btn bg-white text-black hover:bg-zinc-200 px-5 py-3 rounded-full text-sm font-semibold flex items-center gap-2 shadow-[0_12px_32px_rgba(255,255,255,0.22)]">
+              <span>Explore Work</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="https://drive.google.com/drive/folders/1MDcenTJW-A_O5lLtuX8b46oCfEKy2Rvw" target="_blank" rel="noopener noreferrer" class="magnetic-btn glass-panel hover:bg-white/10 text-white px-5 py-3 rounded-full text-sm font-medium flex items-center gap-2 border border-amber-400/35">
+              <span>Full Drive Portfolio &nearr;</span>
+            </a>
+          </div>
+        </div>
+<!-- ... existing code ... -->
+              <!-- Right Hand Cradling Underneath Sony Lens Barrel -->
+              <g id="leftHandSupport">
+                <path d="M160 242 C164 256, 178 272, 206 276 C230 280, 248 268, 250 250 L248 228 C246 218, 236 216, 232 224 L228 244 C216 252, 192 252, 176 242 C168 238, 160 238, 160 242 Z" fill="url(#hand3D)" stroke="rgba(165,92,58,0.28)" stroke-width="1" />
+                <!-- Thumb resting near Sony α side -->
+                <path d="M234 254 C246 244, 254 226, 250 212 C246 202, 234 204, 232 216 L228 242 Z" fill="url(#hand3D)" stroke="rgba(165,92,58,0.28)" stroke-width="1" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           INLINE HERO RUNNING WORK VIDEO LINE (AUTO-PLAYING)
+      ========================================================== -->
+      <div class="mt-8 sm:mt-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300">
+              LIVE WORK REEL &bull; RUNNING IN LINE
+            </span>
+            <span id="heroReelActiveBrandBadge" class="glass-pill px-2.5 py-0.5 rounded-full font-mono text-[10px] text-amber-300 hidden">
+              ALL BRANDS
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="heroReelToggleBtn"
+              type="button"
+              onclick="toggleHeroReelPlay()"
+              class="glass-pill hover:bg-white/15 px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider text-zinc-200 transition-all cursor-pointer"
+            >
+              Pause Line
+            </button>
+            <button
+              type="button"
+              onclick="resetShowcaseFilters()"
+              class="glass-pill hover:bg-amber-400/20 border-amber-400/30 px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider text-amber-200 transition-all cursor-pointer"
+            >
+              Show All
+            </button>
+          </div>
+        </div>
+
+        <div id="heroInlineReelContainer" class="marquee-container glass-panel rounded-[28px] p-3 sm:p-4 overflow-hidden border border-white/10">
+          <div id="heroInlineReelTrack" class="flex w-max animate-marquee-left items-center gap-3.5 sm:gap-4">
+            <!-- Populated dynamically with Nikhil's auto-playing work videos -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3A. INTERACTIVE BRAND LABELS BAR (DIRECTLY UNDER WORK VIDEO LINE)
+    ========================================================== -->
+    <section id="brands" class="pt-2 pb-10 sm:pb-12 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between gap-2">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+          HOVER BRAND TO SPOTLIGHT ABOVE &bull; CLICK TO FILTER WORK
+        </span>
+        <span id="brandBarStats" class="hidden sm:inline font-mono text-[11px] text-amber-400/90">
+          9 BRANDS &bull; INTERACTIVE BAR
+        </span>
+      </div>
+
+      <div class="marquee-container glass-panel border-y border-white/10 py-3.5 overflow-hidden">
+        <div id="brandMarqueeTrack" class="flex w-max animate-marquee-right items-center">
+          <!-- Populated dynamically with interactive brand labels + clip counts -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3B. CONTINUOUS AUTO-PLAYING SPOTLIGHT SHOWREEL BANNER
+    ========================================================== -->
+<!-- ... existing code ... -->
+            <div class="glass-card tilt-card rounded-3xl p-6 text-left">
+              <div class="w-11 h-11 rounded-2xl bg-violet-400/15 border border-violet-400/30 flex items-center justify-center text-violet-300 font-mono text-sm mb-4">04</div>
+              <h3 class="font-display font-bold text-lg text-white">Color &amp; Visual Direction</h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                End-to-end visual moodboards, bespoke filmic LUT palettes, and cohesive aesthetic direction from shoot to master.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. INTERACTIVE CONTACT SHEET & VISUAL WALL
+    ========================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 reveal-section">
+<!-- ... existing code ... -->
+          <div class="relative z-10">
+            <span class="glass-pill px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-widest text-sky-300">
+              FULL CLOUD ARCHIVE
+            </span>
+            <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4">
+              Brand Archive.
+            </h3>
+            <p class="mt-2.5 text-sm text-zinc-300 max-w-md leading-relaxed">
+              Browse Nikhil's complete library of high-resolution commercials, campaign films, and brand lookbooks organized by client on Google Drive.
+            </p>
+          </div>
+
+          <div class="relative z-10 pt-6 flex flex-wrap items-center gap-3">
+            <a href="https://drive.google.com/drive/folders/1MDcenTJW-A_O5lLtuX8b46oCfEKy2Rvw" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-black px-5 py-2.5 rounded-full text-xs font-semibold transition-all">
+              Open Drive Archive &nearr;
+            </a>
+            <a href="https://instagram.com/nikkhil4real" target="_blank" rel="noopener noreferrer" class="glass-pill hover:bg-white/15 px-5 py-2.5 rounded-full text-xs font-medium text-white transition-all">
+              Instagram @nikkhil4real &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+<!-- ... existing code ... -->
+        <!-- Bottom Bar -->
+        <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-zinc-500">
+          <p>&copy; 2026 NIKHIL SUNIL KADAM (@nikkhil4real). ALL RIGHTS RESERVED.</p>
+          <p>MUMBAI, MAHARASHTRA, INDIA &bull; 19.0760&deg; N, 72.8777&deg; E</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       GLASSMORPHIC CINEMA LIGHTBOX MODAL
+  ========================================================== -->
+<!-- ... existing code ... -->
+        // 3. Initialize Observers, Physics Badges, Cursor Glow, Hero 3D Vector Tilt & Magnetic Buttons
+        setupScrollReveals();
+        setupVideoPlaybackObserver();
+        setupPhysicsBadges();
+        setupInteractiveCursorAndTilt();
+        setupScrollProgressAndTimecode();
+      } catch (err) {
+        console.error('Portfolio initialization error:', err);
+      }
+    });
+// ... existing code ... -->
+    // =========================================================
+    // CLEAN BRAND NAME FORMATTER
+    // =========================================================
+    function formatBrandName(raw) {
+      if (!raw) return 'Featured';
+      const cleaned = raw.trim().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+      const map = {
+        wrogn: 'Wrogn',
+        nescafe: 'Nescafé',
+        'jw marriott': 'JW Marriott',
+        lancome: 'Lancôme',
+        oppo: 'OPPO',
+        'oberoi mall': 'Oberoi Mall',
+        smaash: 'Smaaash',
+        smaaash: 'Smaaash',
+        clovellea: 'Clovellea',
+        'preety & co': 'Preety & Co',
+        'preety and co': 'Preety & Co',
+        'armani emporio': 'Emporio Armani',
+        'emporio armani': 'Emporio Armani',
+      };
+      const lower = cleaned.toLowerCase();
+      if (map[lower]) return map[lower];
+      return cleaned
+        .split(' ')
+        .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : ''))
+        .join(' ');
+    }
+
+    // =========================================================
+    // INLINE HERO RUNNING WORK VIDEO LINE + INTERACTIVE BRAND LABELS
+    // =========================================================
+<!-- ... existing code ... -->
+    // Explicitly expose all inline HTML event handlers on window
+    Object.assign(window, {
+      triggerCameraShutter,
+      setCinemaLut,
+      toggleHeroReelPlay,
+      highlightBrandInHero,
+      selectInteractiveBrand,
+      cycleSpotlight,
+      toggleSpotlightSound,
+      scrollToSpotlight,
+      setBrandFilter,
+      jumpToBrand,
+      setShowcaseMode,
+      resetShowcaseFilters,
+      openCinemaLightbox,
+      stepCinemaLightbox,
+      closeCinemaLightbox,
+      toggleLightboxAudio,
+      setMosaicFocal,
+      toggleTileLike,
+      selectBriefType,
+      submitProjectBrief,
+      copyToClipboard,
+    });
+  </script>
+</body>
+</html>
